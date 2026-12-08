@@ -11,6 +11,7 @@ import { RichText } from "./rich-text";
 import { Practice } from "./practice";
 import { MockPanel } from "./mock";
 import { WeakPanel } from "./weak";
+import { StudyPlan } from "./plan";
 import {
   CalcPanel,
   Dock,
@@ -310,6 +311,8 @@ export function PassMachine() {
             ))}
           </ol>
         </section>
+
+        <StudyPlan />
 
         <section className="grid gap-3 sm:grid-cols-2 mb-6">
           <button type="button" onClick={() => setTool("mock")} className="text-left rounded-[18px] border border-line bg-paper p-4 shadow-[var(--shadow-sm)] hover:bg-cream-deep">
