@@ -13,7 +13,7 @@ const MINUTES = 40;
 
 type Item = { q: Question; lesson: number };
 
-const POOL: Item[] = ALL_LESSONS.flatMap((l) => l.questions.map((q) => ({ q, lesson: l.id })));
+const POOL: Item[] = ALL_LESSONS.filter((l) => l.tier !== 4).flatMap((l) => l.questions.map((q) => ({ q, lesson: l.id })));
 
 function draw(): Item[] {
   const arr = [...POOL];

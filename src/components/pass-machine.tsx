@@ -233,7 +233,7 @@ function GradeCard() {
 export function PassMachine() {
   const [tool, setTool] = useState<ToolId>(null);
   const grouped = useMemo(() => {
-    const m = new Map<1 | 2 | 3, Lesson[]>();
+    const m = new Map<1 | 2 | 3 | 4, Lesson[]>();
     for (const l of ALL_LESSONS) {
       const arr = m.get(l.tier) ?? [];
       arr.push(l);
@@ -256,7 +256,7 @@ export function PassMachine() {
             <em className="italic text-coral-deep font-semibold">Start with the four machines.</em>
           </h1>
           <p className="text-[1.08rem] text-ink-soft max-w-[600px] mx-auto mb-6">
-            Past papers have about 25 MCQs in one hour. Most answers are ranges (&ldquo;between x and y&rdquo;), so rough arithmetic is enough. Regression, confidence intervals and hypothesis tests show up every time. This page
+            Your Term 1 Statistics 1 syllabus has four modules: descriptive statistics, probability, discrete distributions and continuous distributions. Past papers use about 25 MCQs in one hour with range answers, so rough arithmetic is enough. This page
             teaches the recipes in the order that banks marks fastest — then makes you solve them.
           </p>
           <a
@@ -297,7 +297,7 @@ export function PassMachine() {
             <p className="m-0 font-medium">
               About 25 MCQs · 1 hour · answers are ranges · <b>check your own paper's pass mark</b>
               <br />
-              Minimum path: lessons 20–23 and 26–28 (regression, confidence intervals, hypothesis tests, dummies) and 3–6 (expected value, binomial, Poisson, normal). Work them in that order.
+              Minimum path: lessons 3–6 (expected value, binomial, Poisson, normal). Work them in that order.
             </p>
           </div>
           <h4 className="mb-2">Jump to any lesson</h4>
@@ -329,7 +329,7 @@ export function PassMachine() {
           You are not learning statistics — you are learning nine recipes and where to look things up.
         </p>
 
-        {([1, 2, 3] as const).map((tier) => {
+        {([1, 2, 3, 4] as const).map((tier) => {
           const meta = TIER_META[tier];
           const list = grouped.get(tier) ?? [];
           return (

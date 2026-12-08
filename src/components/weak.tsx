@@ -10,7 +10,7 @@ export function WeakPanel({ onClose }: { onClose: () => void }) {
   const redo = useProgress((s) => s.redo);
 
   const rows = useMemo(() => {
-    return ALL_LESSONS.filter((l) => l.questions.length > 0).map((l) => {
+    return ALL_LESSONS.filter((l) => l.tier !== 4 && l.questions.length > 0).map((l) => {
       let c = 0;
       let t = 0;
       for (const q of l.questions) {

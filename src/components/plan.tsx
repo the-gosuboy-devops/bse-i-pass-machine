@@ -3,13 +3,31 @@
 import { useState } from "react";
 import { ALL_LESSONS } from "@/lib/content/lessons";
 
-const PRIORITY = [1, 2, 20, 21, 22, 23, 26, 27, 28, 3, 4, 5, 6];
-const CARD = [20, 21, 22, 23, 26, 27, 28, 3, 4, 5, 6];
+const PRIORITY = [1, 2, 3, 4, 5, 6];
+const CARD = [3, 4, 5, 6, 7, 8, 10, 13];
 
 function orderedIds(): number[] {
-  const rest = ALL_LESSONS.map((l) => l.id).filter((id) => !PRIORITY.includes(id));
+  const rest = ALL_LESSONS.filter((l) => l.tier !== 4).map((l) => l.id).filter((id) => !PRIORITY.includes(id));
   return [...PRIORITY, ...rest];
 }
+
+const MAP: [string, string][] = [
+  ["M1 · Intro, data collection types", "Lesson 17"],
+  ["M1 · Data types and measurement scales", "Lesson 16"],
+  ["M1 · Data visualisation", "Lesson 17"],
+  ["M1 · Mean, median, mode, percentiles, quartiles", "Lessons 14, 15"],
+  ["M1 · Range, IQR, variance, SD, CV", "Lessons 12, 15"],
+  ["M1 · Z-scores, box plot, outliers", "Lessons 13, 15"],
+  ["M2 · Basic probability, addition law", "Lesson 11"],
+  ["M2 · Conditional, multiplication, independence, Bayes", "Lesson 10"],
+  ["M2 · Random variables, expected value, variance", "Lessons 3, 18"],
+  ["M2 · Linear combinations of random variables", "Lesson 8"],
+  ["M3 · General discrete, portfolio analysis", "Lessons 3, 9"],
+  ["M3 · Bernoulli and binomial", "Lesson 4"],
+  ["M3 · Poisson, Poisson process, relation to binomial", "Lesson 5"],
+  ["M4 · Continuous RVs, uniform, exponential", "Lessons 7, 18"],
+  ["M4 · Normal, empirical rule, normal approximation to binomial", "Lessons 6, 19"],
+];
 
 export function StudyPlan() {
   const [days, setDays] = useState(5);
@@ -37,8 +55,7 @@ export function StudyPlan() {
     <section className="rounded-[20px] border border-line bg-paper p-5 shadow-[var(--shadow-sm)] mb-6">
       <h3 className="m-0 mb-1 font-display text-[1.3rem]">Your study plan</h3>
       <p className="text-[0.9rem] text-ink-soft mt-0 mb-3">
-        Tell me how many days are left, including today. The order is fixed: regression, confidence intervals and hypothesis tests first, then the four
-        probability machines, then the rest. Exam date not set, so this uses your number.
+        Enter how many days are left, including today. The order is fixed: the four machines first (expected value, binomial, Poisson, normal), then the rest of the Term 1 syllabus. Exam date not set, so this uses your number.
       </p>
       <label className="flex items-center gap-3 mb-4 text-[0.92rem] font-medium">
         Days until the exam
@@ -63,6 +80,17 @@ export function StudyPlan() {
           </div>
         ))}
       </div>
+      <details className="mb-4 rounded-[14px] bg-cream-deep p-3 text-[0.88rem]">
+        <summary className="cursor-pointer font-semibold">Syllabus checklist: Term 1 Statistics 1 topics and where each is taught</summary>
+        <p className="text-ink-soft mt-2 mb-2">Topic list taken from the acedbe.in notes for Business Statistics for Entrepreneurs I (Modules 1-4).</p>
+        <ul className="m-0 pl-4">
+          {MAP.map(([t, l]) => (
+            <li key={t}>
+              {t}: <b>{l}</b>
+            </li>
+          ))}
+        </ul>
+      </details>
       <button type="button" onClick={() => setCard((c) => !c)} className="rounded-full bg-ink text-cream px-4 py-2 text-[0.9rem] font-semibold">
         {card ? "Hide" : "Open"} the last-night revision card
       </button>
@@ -77,7 +105,7 @@ export function StudyPlan() {
             ))}
             <li className="mb-1.5">
               <b>Exam tactics.</b> About 25 questions in 60 minutes, so under 2.5 minutes each. Answers are ranges, so round freely. Skip and return. Never leave
-              a blank. Round sample sizes UP. Say &ldquo;do not reject H0&rdquo;, never &ldquo;accept&rdquo;.
+              a blank. Poisson: rescale λ to the window first. Binomial to normal: check np and nq are at least 5, then use the 0.5 correction.
             </li>
           </ul>
         </div>

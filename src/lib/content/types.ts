@@ -1,4 +1,4 @@
-export type Tier = 1 | 2 | 3;
+export type Tier = 1 | 2 | 3 | 4;
 export type QSrc = "concept" | "exam";
 export type CalloutKind = "tip" | "trap" | "recipe" | "example";
 
@@ -58,5 +58,12 @@ export const TIER_META: Record<
     tag: "Bonus",
     tagClass: "bg-lilac text-[#6b4a2a]",
     headerClass: "bg-linear-to-br from-lilac to-lilac-deep",
+  },
+  4: {
+    label: "Extra: NOT in the Term 1 syllabus",
+    sub: "Optional. These topics are not in the Term 1 Statistics 1 syllabus on acedbe.in (Modules 1-4). Some past papers in your Drive do include regression and inference, so read them only after Tiers 1-3 are solid.",
+    tag: "Not in syllabus",
+    tagClass: "bg-cream-deep text-[#6b4a2a]",
+    headerClass: "bg-cream-deep",
   },
 };

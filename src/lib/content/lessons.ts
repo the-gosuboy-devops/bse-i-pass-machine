@@ -628,5 +628,45 @@ export const LESSONS: Lesson[] = [
   },
 ];
 
-export const ALL_LESSONS: Lesson[] = [...LESSONS, ...MORE_LESSONS, ...INFER_LESSONS, ...SYLLABUS_LESSONS];
+const RAW: Lesson[] = [...LESSONS, ...MORE_LESSONS, ...INFER_LESSONS, ...SYLLABUS_LESSONS];
+
+/* Extra in-syllabus material from the Term 1 notes: Excel commands and Poisson as a limit of the binomial. */
+const EXCEL: Record<number, string> = {
+  12: "Excel: sample variance **=VAR.S(range)**, sample standard deviation **=STDEV.S(range)**. The .S means sample (divide by n−1).",
+  13: "Excel: z-score **=STANDARDIZE(x, mean, standard_dev)**.",
+  14: "Excel: **=AVERAGE(range)**, **=MEDIAN(range)**, **=MODE.SNGL(range)** (one mode) or **=MODE.MULT(range)** (all modes).",
+  15: "Excel: percentile or quartile **=PERCENTILE.EXC(range, k)** with k as a fraction (0.25 for Q1). It matches the (n+1) location formula.",
+};
+
+export const ALL_LESSONS: Lesson[] = RAW.map((l) => {
+  const extra = EXCEL[l.id];
+  let out = l;
+  if (extra) out = { ...out, body: [...out.body, { type: "callout", kind: "tip", title: "Excel command", text: extra }] };
+  if (l.id === 5)
+    out = {
+      ...out,
+      body: [
+        ...out.body,
+        {
+          type: "callout",
+          kind: "example",
+          title: "Poisson as a limit of the binomial",
+          text: "When n is large and p is small, a Binomial(n, p) behaves like Poisson with **λ = np**.\nWorked: n = 200, p = 0.01, so λ = 2. P(no defects) ≈ e^{−2} = **0.135** (exact binomial 0.134).",
+        },
+      ],
+      questions: [
+        ...out.questions,
+        {
+          id: "5f",
+          story: "n = 200 items, each defective with probability p = 0.01.",
+          prompt: "Approximating with a Poisson, the parameter λ and P(zero defects) are",
+          options: ["λ = 2, about 0.135", "λ = 200, about 0", "λ = 0.01, about 0.99", "λ = 2, about 0.37"],
+          answer: 0,
+          explain: "λ = np = 200 × 0.01 = 2. P(0) = e^{−2} = **0.135**. 0.37 is e^{−1}.",
+          src: "concept",
+        },
+      ],
+    };
+  return out;
+});
 
