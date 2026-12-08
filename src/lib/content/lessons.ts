@@ -1,6 +1,7 @@
 import type { Lesson } from "./types";
 import { MORE_LESSONS } from "./lessons-rest";
 import { INFER_LESSONS } from "./lessons-infer";
+import { SYLLABUS_LESSONS } from "./lessons-syllabus";
 
 export const LESSONS: Lesson[] = [
   {
@@ -627,5 +628,5 @@ export const LESSONS: Lesson[] = [
   },
 ];
 
-export const ALL_LESSONS: Lesson[] = [...LESSONS, ...MORE_LESSONS, ...INFER_LESSONS];
+export const ALL_LESSONS: Lesson[] = [...LESSONS, ...MORE_LESSONS, ...INFER_LESSONS, ...SYLLABUS_LESSONS];
 

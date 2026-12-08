@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { ALL_LESSONS } from "@/lib/content/lessons";
 
-const PRIORITY = [1, 2, 20, 21, 22, 23, 3, 4, 5, 6];
-const CARD = [20, 21, 22, 23, 3, 4, 5, 6];
+const PRIORITY = [1, 2, 20, 21, 22, 23, 26, 27, 28, 3, 4, 5, 6];
+const CARD = [20, 21, 22, 23, 26, 27, 28, 3, 4, 5, 6];
 
 function orderedIds(): number[] {
   const rest = ALL_LESSONS.map((l) => l.id).filter((id) => !PRIORITY.includes(id));

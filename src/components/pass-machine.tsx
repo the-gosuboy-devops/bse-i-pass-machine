@@ -297,7 +297,7 @@ export function PassMachine() {
             <p className="m-0 font-medium">
               About 25 MCQs · 1 hour · answers are ranges · <b>check your own paper's pass mark</b>
               <br />
-              Minimum path: lessons 20–23 (regression, confidence intervals, hypothesis tests) and 3–6 (expected value, binomial, Poisson, normal). Work them in that order.
+              Minimum path: lessons 20–23 and 26–28 (regression, confidence intervals, hypothesis tests, dummies) and 3–6 (expected value, binomial, Poisson, normal). Work them in that order.
             </p>
           </div>
           <h4 className="mb-2">Jump to any lesson</h4>
