@@ -501,6 +501,36 @@ export const PYQ: Record<number, Question[]> = {
    "answer": 1,
    "explain": "10 / √25 = **2**.",
    "src": "exam"
+  },
+  {
+   "id": "b8-1",
+   "story": "Walk-in orders ~ N(10, 3²) and online orders ~ N(15, 4²), correlation −0.2.",
+   "prompt": "The probability total demand exceeds 32 is",
+   "options": [
+    "Between 0 and 0.04",
+    "Between 0.04 and 0.08",
+    "Between 0.08 and 0.12",
+    "Between 0.12 and 0.16",
+    "Between 0.16 and 1"
+   ],
+   "answer": 1,
+   "explain": "Mean = 25. Var = 9 + 16 + 2(−0.2)(3)(4) = 20.2, SD = 4.494. z = (32 − 25)/4.494 = 1.56. P(Z > z) = **0.0597**.",
+   "src": "exam"
+  },
+  {
+   "id": "b8-2",
+   "story": "Two stalls: sales X ~ N(20, 4²) and Y ~ N(30, 6²), correlation +0.5.",
+   "prompt": "The probability total sales exceed 60 is",
+   "options": [
+    "Between 0 and 0.05",
+    "Between 0.05 and 0.1",
+    "Between 0.1 and 0.15",
+    "Between 0.15 and 0.2",
+    "Between 0.2 and 1"
+   ],
+   "answer": 2,
+   "explain": "Mean = 50. Var = 16 + 36 + 2(0.5)(4)(6) = 76, SD = 8.718. z = 10/8.718 = 1.15. P(Z > z) = **0.1257**.",
+   "src": "exam"
   }
  ],
  "10": [
@@ -559,6 +589,34 @@ export const PYQ: Record<number, Question[]> = {
    "answer": 1,
    "explain": "P(default ∩ miss) = 0.08 × 1 = 0.08. P(no default ∩ miss) = 0.92 × 0.25 = 0.23. Total 0.31. Posterior = 0.08/0.31 = **0.258**. Above a 0.25 threshold, just.",
    "src": "exam"
+  },
+  {
+   "id": "b10-1",
+   "story": "Same sample: 600 vehicles, 270 cars, 240 US made, 60 US-made cars.",
+   "prompt": "Given a vehicle is US made, the probability it is a truck is",
+   "options": [
+    "0.25",
+    "0.50",
+    "0.75",
+    "0.90"
+   ],
+   "answer": 2,
+   "explain": "US-made trucks = 240 − 60 = 180. P(truck | US) = 180/240 = **0.75**.",
+   "src": "exam"
+  },
+  {
+   "id": "b10-2",
+   "story": "A club has 40 members: 25 play chess, 18 play carrom, and 8 play both.",
+   "prompt": "The probability that a member plays neither is",
+   "options": [
+    "0.125",
+    "0.25",
+    "0.325",
+    "0.5"
+   ],
+   "answer": 0,
+   "explain": "Either = 25 + 18 − 8 = 35. Neither = 40 − 35 = 5. 5/40 = **0.125**.",
+   "src": "exam"
   }
  ],
  "11": [
@@ -602,6 +660,34 @@ export const PYQ: Record<number, Question[]> = {
    ],
    "answer": 1,
    "explain": "(60 + 45 + 25) / 150 = 130/150 = **0.867**. Relative frequencies are the estimated probabilities.",
+   "src": "exam"
+  },
+  {
+   "id": "b11-1",
+   "story": "In a random sample of 600 cars-and-trucks: 270 are cars, 240 are US made, and 10% of the whole sample are US-made cars.",
+   "prompt": "The probability a random vehicle is US made is",
+   "options": [
+    "Between 0 and 0.25",
+    "Between 0.25 and 0.50",
+    "Between 0.50 and 0.75",
+    "Between 0.75 and 0.99"
+   ],
+   "answer": 1,
+   "explain": "US made = 240 out of 600 = **0.40**.",
+   "src": "exam"
+  },
+  {
+   "id": "b11-2",
+   "story": "Same sample: 600 vehicles, 270 cars, 240 US made, 60 US-made cars (10%).",
+   "prompt": "The probability a vehicle is a car OR US made is",
+   "options": [
+    "0.45",
+    "0.60",
+    "0.75",
+    "0.90"
+   ],
+   "answer": 2,
+   "explain": "(270 + 240 − 60)/600 = 450/600 = **0.75**. Subtract the overlap once.",
    "src": "exam"
   }
  ],
@@ -930,6 +1016,350 @@ export const PYQ: Record<number, Question[]> = {
    ],
    "answer": 0,
    "explain": "Fixed number of tries (10), yes/no each, same p: **binomial**.",
+   "src": "exam"
+  }
+ ],
+ "20": [
+  {
+   "id": "b20-1",
+   "story": "n = 12, Sxy = −997.1, Sxx = 392.9, Syy = 4800.9, x̄ = 28.6, ȳ = 227.6.",
+   "prompt": "The predicted y when x = 30 is",
+   "options": [
+    "214",
+    "224",
+    "234",
+    "244"
+   ],
+   "answer": 1,
+   "explain": "b1 = −997.1/392.9 = -2.538. b0 = 227.6 − (-2.538)(28.6) = 300.2. ŷ = 300.2 + (-2.538)(30) = **224.0**.",
+   "src": "exam"
+  },
+  {
+   "id": "b20-2",
+   "story": "Same data: n = 12, Sxy = −997.1, Sxx = 392.9, Syy = 4800.9.",
+   "prompt": "R² is closest to",
+   "options": [
+    "0.27",
+    "0.53",
+    "0.73",
+    "0.91"
+   ],
+   "answer": 1,
+   "explain": "R² = Sxy²/(Sxx·Syy) = 994208/(392.9×4800.9) = **0.527**. (r = −0.726, not R².)",
+   "src": "exam"
+  },
+  {
+   "id": "b20-3",
+   "story": "A simple regression has SSR = 14200, SSE = 1530.",
+   "prompt": "R² is closest to",
+   "options": [
+    "0.85",
+    "0.89",
+    "0.90",
+    "0.95"
+   ],
+   "answer": 2,
+   "explain": "SST = 14200 + 1530 = 15730. R² = 14200/15730 = **0.9027**. 0.89 is a near-miss to avoid.",
+   "src": "exam"
+  },
+  {
+   "id": "b20-4",
+   "story": "A simple regression has SSR = 2530.2, SSE = 2270.7, MSE = 227.1.",
+   "prompt": "The standard error of the regression (s) is closest to",
+   "options": [
+    "0.53",
+    "0.73",
+    "11.1",
+    "15.1"
+   ],
+   "answer": 3,
+   "explain": "s = √MSE = √227.1 = **15.07**. (n = 12 here.)",
+   "src": "exam"
+  },
+  {
+   "id": "b20-5",
+   "story": "In a regression, b1 = 5 with x̄ = 16 and ȳ = 134.",
+   "prompt": "The intercept b0 is",
+   "options": [
+    "4",
+    "5",
+    "54",
+    "−54"
+   ],
+   "answer": 2,
+   "explain": "b0 = ȳ − b1·x̄ = 134 − 5 × 16 = **54**.",
+   "src": "exam"
+  }
+ ],
+ "21": [
+  {
+   "id": "b21-1",
+   "story": "A multiple regression has n = 20, k = 4 predictors, standard error 72.61 and SSR = 422975.2.",
+   "prompt": "Multiple R is closest to",
+   "options": [
+    "0.957",
+    "0.917",
+    "0.842",
+    "0.800"
+   ],
+   "answer": 1,
+   "explain": "MSE = 72.61² = 5272.2. SSE = MSE × (20 − 4 − 1) = 79083. SST = 502058. R² = 422975/502058 = 0.8425. R = **0.918**.",
+   "src": "exam"
+  },
+  {
+   "id": "b21-2",
+   "story": "n = 31, k = 4. The standard errors of b1 to b4 are 8, 48, 36, 2, and the t statistics are 1.5, 0.5, −1.0, 8.0.",
+   "prompt": "b3 equals",
+   "options": [
+    "24",
+    "−24",
+    "−36",
+    "36"
+   ],
+   "answer": 2,
+   "explain": "b = t × SE = (−1.0)(36) = **−36**. The sign follows t.",
+   "src": "exam"
+  },
+  {
+   "id": "b21-3",
+   "story": "Same table.",
+   "prompt": "b4 equals",
+   "options": [
+    "2",
+    "8",
+    "16",
+    "32"
+   ],
+   "answer": 2,
+   "explain": "b4 = t × SE = 8.0 × 2 = **16**.",
+   "src": "exam"
+  },
+  {
+   "id": "b21-4",
+   "story": "A regression with n = 56 and k = 8 has R² = 0.80 and SSR = 4280.",
+   "prompt": "SST equals",
+   "options": [
+    "4350",
+    "5350",
+    "6350",
+    "7350"
+   ],
+   "answer": 1,
+   "explain": "R² = SSR/SST so SST = 4280/0.80 = **5350**.",
+   "src": "exam"
+  },
+  {
+   "id": "b21-5",
+   "story": "A regression with n = 56, k = 8, R² = 0.80, SSR = 4280.",
+   "prompt": "MSE is closest to",
+   "options": [
+    "23",
+    "28",
+    "33",
+    "38"
+   ],
+   "answer": 0,
+   "explain": "SST = 5350, SSE = 1070. df error = 56 − 8 − 1 = 47. MSE = 1070/47 = **22.77**.",
+   "src": "exam"
+  }
+ ],
+ "22": [
+  {
+   "id": "b22-1",
+   "story": "A hospital samples 64 patients: average discharge time 160 minutes, SD 15.",
+   "prompt": "The margin of error of the 90% confidence interval for the mean is",
+   "options": [
+    "Between 0 and 1",
+    "Between 1 and 2",
+    "Between 2 and 3",
+    "Between 3 and 4"
+   ],
+   "answer": 3,
+   "explain": "SE = 15/8 = 1.875. t(63, 90%) = 1.669. Margin = **3.13**.",
+   "src": "exam"
+  },
+  {
+   "id": "b22-2",
+   "story": "n = 25, x̄ = 50, s = 10. 95% confidence interval for the mean.",
+   "prompt": "The margin of error is closest to",
+   "options": [
+    "3.9",
+    "4.1",
+    "4.4",
+    "5.0"
+   ],
+   "answer": 1,
+   "explain": "SE = 10/5 = 2. t(24, 95%) = 2.064. Margin = **4.13**.",
+   "src": "exam"
+  },
+  {
+   "id": "b22-3",
+   "story": "A survey of 42 managers: 18 have an MBA.",
+   "prompt": "The standard error of the proportion is closest to",
+   "options": [
+    "0.0764",
+    "0.4286",
+    "0.5",
+    "0.0058"
+   ],
+   "answer": 0,
+   "explain": "p̂ = 0.4286. SE = √(0.4286 × 0.5714/42) = **0.0764**.",
+   "src": "exam"
+  },
+  {
+   "id": "b22-4",
+   "story": "Same survey: 18 of 42 managers have an MBA. 90% confidence interval.",
+   "prompt": "The margin of error is closest to",
+   "options": [
+    "0.06",
+    "0.13",
+    "0.25",
+    "0.38"
+   ],
+   "answer": 1,
+   "explain": "z* = 1.645. Margin = 1.645 × 0.0764 = **0.126**.",
+   "src": "exam"
+  },
+  {
+   "id": "b22-5",
+   "story": "A 95% confidence interval for a mean has margin of error 3.2.",
+   "prompt": "If the sample size is increased four times (same s), the margin becomes about",
+   "options": [
+    "0.8",
+    "1.6",
+    "3.2",
+    "6.4"
+   ],
+   "answer": 1,
+   "explain": "Margin ∝ 1/√n. Four times n halves it: **1.6**.",
+   "src": "exam"
+  }
+ ],
+ "23": [
+  {
+   "id": "b23-1",
+   "story": "A sample of 40 IT projects: average 18 weeks, SD 4. Test whether the true mean is above 16.",
+   "prompt": "The test statistic is",
+   "options": [
+    "Less than −1.99",
+    "Between −2.0 and 0",
+    "Between 0 and 2.0",
+    "More than 2.01"
+   ],
+   "answer": 3,
+   "explain": "t = (18 − 16)/(4/√40) = **3.16**, above 2.01.",
+   "src": "exam"
+  },
+  {
+   "id": "b23-2",
+   "story": "Same test (H0: μ ≤ 16, Ha: μ > 16, t = 3.16, df 39).",
+   "prompt": "The p-value is",
+   "options": [
+    "Between 0.00 and 0.01",
+    "Between 0.01 and 0.05",
+    "Between 0.95 and 0.99",
+    "Between 0.99 and 1.00"
+   ],
+   "answer": 0,
+   "explain": "One-sided p = 1 − P(T ≤ 3.16) = **0.0015**. Small, so reject H0.",
+   "src": "exam"
+  },
+  {
+   "id": "b23-3",
+   "story": "16 weekly reports: mean 19 contacts, SD 5. Test whether the true mean is 15.",
+   "prompt": "The test statistic is",
+   "options": [
+    "Less than −2.0",
+    "Between −2.0 and 0",
+    "Between 0 and 2.0",
+    "More than 2.0"
+   ],
+   "answer": 3,
+   "explain": "t = (19 − 15)/(5/√16) = 4/1.25 = **3.2**.",
+   "src": "exam"
+  },
+  {
+   "id": "b23-4",
+   "story": "10 properties: SD of rent 7 lakh. Test whether the variance is 25 (two-sided).",
+   "prompt": "The test statistic is",
+   "options": [
+    "Less than −10",
+    "Between −10 and 0",
+    "Between 0 and 10",
+    "More than 10"
+   ],
+   "answer": 3,
+   "explain": "χ² = (n − 1)s²/σ0² = 9 × 49/25 = **17.64**. Chi-square is never negative.",
+   "src": "exam"
+  },
+  {
+   "id": "b23-5",
+   "story": "Same test, two-sided at 10%.",
+   "prompt": "The p-value is closest to",
+   "options": [
+    "Between 0.00 and 0.05",
+    "Between 0.05 and 0.20",
+    "Between 0.80 and 0.95",
+    "Between 0.95 and 1.00"
+   ],
+   "answer": 1,
+   "explain": "χ² = 17.64, df 9. Right tail = 0.0396. Two-sided p = 2 × 0.0396 = **0.079**.",
+   "src": "exam"
+  },
+  {
+   "id": "b23-6",
+   "story": "25 customers: SD of spend $35. Test whether the variance is more than 900.",
+   "prompt": "The p-value is",
+   "options": [
+    "Between 0.00 and 0.05",
+    "Between 0.05 and 0.25",
+    "Between 0.75 and 0.95",
+    "Between 0.95 and 1.00"
+   ],
+   "answer": 1,
+   "explain": "χ² = 24 × 1225/900 = 32.67, df 24. One-sided p = **0.1113**.",
+   "src": "exam"
+  },
+  {
+   "id": "b23-7",
+   "story": "A hospital claims the average discharge time is less than 150 minutes.",
+   "prompt": "The correct hypotheses are",
+   "options": [
+    "H0: μ ≥ 150, Ha: μ < 150",
+    "H0: μ ≤ 150, Ha: μ > 150",
+    "H0: μ = 150, Ha: μ ≠ 150",
+    "H0: μ < 150, Ha: μ ≥ 150"
+   ],
+   "answer": 0,
+   "explain": "The claim (less than) goes in Ha. H0 holds the equals: μ ≥ 150.",
+   "src": "exam"
+  },
+  {
+   "id": "b23-8",
+   "story": "7 of 24 students spend over 2 hours daily on social media. Test whether the population proportion is below 0.30.",
+   "prompt": "The p-value is",
+   "options": [
+    "Between 0.0 and 0.25",
+    "Between 0.25 and 0.50",
+    "Between 0.50 and 0.75",
+    "Between 0.75 and 1.00"
+   ],
+   "answer": 1,
+   "explain": "p̂ = 0.2917. z = (0.2917 − 0.30)/√(0.3 × 0.7/24) = -0.089. Left-tail p = **0.465**. Not rejected.",
+   "src": "exam"
+  },
+  {
+   "id": "b23-9",
+   "story": "A hospital sample of 64: mean 160, SD 15. Test whether the mean is less than 150.",
+   "prompt": "The sample is above 150, so the test statistic t = 5.33. The result is",
+   "options": [
+    "Reject H0",
+    "Do not reject H0, the sample goes the wrong way",
+    "Cannot tell",
+    "Reject Ha"
+   ],
+   "answer": 1,
+   "explain": "Ha says μ < 150 but the sample mean (160) is above 150. The statistic is positive and the left-tail p-value is near 1. **Do not reject H0.**",
    "src": "exam"
   }
  ]
