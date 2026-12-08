@@ -56,7 +56,7 @@ export const TIER_META: Record<
     label: "Cheap leftover marks",
     sub: "Short recipes. One reading, one question, one mark.",
     tag: "Bonus",
-    tagClass: "bg-lilac text-[#5a3f8e]",
+    tagClass: "bg-lilac text-[#6b4a2a]",
     headerClass: "bg-linear-to-br from-lilac to-lilac-deep",
   },
 };

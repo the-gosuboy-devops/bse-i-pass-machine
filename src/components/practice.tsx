@@ -40,7 +40,7 @@ export function Practice({
         <span
           className={cn(
             "ml-2 not-italic font-sans text-[0.68rem] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md",
-            q.src === "exam" ? "bg-peach text-[#8a4a1f]" : "bg-lilac text-[#5a3f8e]",
+            q.src === "exam" ? "bg-peach text-[#8a4a1f]" : "bg-lilac text-[#6b4a2a]",
           )}
         >
           {q.src === "exam" ? "Exam-style" : "Concept"}

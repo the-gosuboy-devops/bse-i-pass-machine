@@ -9,7 +9,12 @@ export type Grade = {
 
 type AnswerRec = { pick: number; correct: boolean };
 
+export type MockRun = { ts: number; score: number; total: number; secs: number; byLesson: Record<number, { c: number; t: number }> };
+
 type ProgressState = {
+  mocks: MockRun[];
+  addMock: (m: MockRun) => void;
+  redo: (ids: string[]) => void;
   answers: Record<string, AnswerRec>;
   streak: number;
   bestStreak: number;
@@ -36,6 +41,13 @@ export function gradeFrom(correct: number, attempted: number): Grade {
 export const useProgress = create<ProgressState>()(
   persist(
     (set, get) => ({
+      mocks: [],
+      addMock: (m) => set({ mocks: [...get().mocks, m] }),
+      redo: (ids) => {
+        const a = { ...get().answers };
+        for (const id of ids) delete a[id];
+        set({ answers: a, streak: 0 });
+      },
       answers: {},
       streak: 0,
       bestStreak: 0,
@@ -51,7 +63,7 @@ export const useProgress = create<ProgressState>()(
         });
       },
       toggleMuted: () => set({ muted: !get().muted }),
-      reset: () => set({ answers: {}, streak: 0, bestStreak: 0 }),
+      reset: () => set({ answers: {}, streak: 0, bestStreak: 0, mocks: [] }),
     }),
     { name: "bse1-pass-machine" },
   ),

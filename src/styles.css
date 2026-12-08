@@ -12,10 +12,10 @@
   --color-mint-deep: #8fd0a3;
   --color-peach: #ffd4b8;
   --color-peach-deep: #ffb088;
-  --color-lilac: #dcc9f7;
-  --color-lilac-deep: #b89ce8;
-  --color-sky: #c2dfff;
-  --color-sky-deep: #8bbff5;
+  --color-lilac: #ecdcc0;
+  --color-lilac-deep: #cfb487;
+  --color-sky: #f3e6cf;
+  --color-sky-deep: #dcc49b;
   --color-butter: #fff0a8;
   --color-butter-deep: #f5d970;
   --color-coral: #ff9b95;
@@ -25,8 +25,8 @@
   --color-bad: #d9534f;
   --color-bad-bg: #fbe4e3;
   --color-tip: #fffbe9;
-  --color-example: #e8f4ff;
-  --color-formula: #f1ecfa;
+  --color-example: #f7edda;
+  --color-formula: #f6ead6;
   --color-trap: #fbe4e3;
 
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
@@ -58,11 +58,7 @@
     font-family: var(--font-sans);
     line-height: 1.65;
     min-height: 100vh;
-    background-image:
-      radial-gradient(at 12% 8%, rgb(220 201 247 / 0.35) 0, transparent 50%),
-      radial-gradient(at 88% 14%, rgb(194 223 255 / 0.3) 0, transparent 45%),
-      radial-gradient(at 92% 78%, rgb(255 212 184 / 0.3) 0, transparent 50%),
-      radial-gradient(at 6% 92%, rgb(201 232 210 / 0.35) 0, transparent 50%);
+    background-image: linear-gradient(160deg, #fff9ef 0%, #f8ecd7 55%, #f1e1c4 100%);
     background-attachment: fixed;
   }
 

@@ -7,6 +7,8 @@ import { TIER_META, type Lesson } from "@/lib/content/types";
 import { gradeFrom, useProgress } from "@/lib/progress";
 import { Blocks } from "./blocks";
 import { Practice } from "./practice";
+import { MockPanel } from "./mock";
+import { WeakPanel } from "./weak";
 import {
   CalcPanel,
   Dock,
@@ -254,7 +256,7 @@ export function PassMachine() {
             ))}
           </div>
           <div className="rounded-[14px] bg-formula border-l-4 border-lilac-deep px-4 py-3 mb-4">
-            <div className="font-extrabold uppercase tracking-[0.04em] text-[0.69rem] text-[#5a3f8e] mb-1">
+            <div className="font-extrabold uppercase tracking-[0.04em] text-[0.69rem] text-[#6b4a2a] mb-1">
               The pass arithmetic, in one box
             </div>
             <p className="m-0 font-medium">
@@ -274,6 +276,17 @@ export function PassMachine() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="grid gap-3 sm:grid-cols-2 mb-6">
+          <button type="button" onClick={() => setTool("mock")} className="text-left rounded-[18px] border border-line bg-paper p-4 shadow-[var(--shadow-sm)] hover:bg-cream-deep">
+            <div className="font-display text-[1.1rem] font-semibold">Take a timed mock paper</div>
+            <p className="m-0 text-[0.88rem] text-ink-soft">20 questions, 40 minutes, scored against the 10/20 pass line.</p>
+          </button>
+          <button type="button" onClick={() => setTool("weak")} className="text-left rounded-[18px] border border-line bg-paper p-4 shadow-[var(--shadow-sm)] hover:bg-cream-deep">
+            <div className="font-display text-[1.1rem] font-semibold">Where am I weak?</div>
+            <p className="m-0 text-[0.88rem] text-ink-soft">Your weakest lessons first, with a one-tap redo.</p>
+          </button>
         </section>
 
         <p className="font-display italic text-center text-[1.03rem] font-medium bg-linear-to-br from-lilac to-sky rounded-[18px] px-4 py-3.5 mb-8 shadow-[var(--shadow-sm)]">
@@ -316,6 +329,12 @@ export function PassMachine() {
       </ToolDrawer>
       <ToolDrawer open={tool === "calc"} onClose={() => setTool(null)} title="Calculator">
         <CalcPanel />
+      </ToolDrawer>
+      <ToolDrawer open={tool === "mock"} onClose={() => setTool(null)} title="Timed mock paper" wide>
+        <MockPanel />
+      </ToolDrawer>
+      <ToolDrawer open={tool === "weak"} onClose={() => setTool(null)} title="Weak-topic tracker" wide>
+        <WeakPanel onClose={() => setTool(null)} />
       </ToolDrawer>
       <ToolDrawer open={tool === "sheet"} onClose={() => setTool(null)} title="Formula sheet" wide>
         <SheetPanel />

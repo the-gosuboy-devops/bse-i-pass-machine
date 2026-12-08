@@ -7,7 +7,7 @@ import { stdNormalCdf, fmt } from "@/lib/math";
 import { FORMULA_GROUPS } from "@/lib/content/formulas";
 import { cn } from "@/lib/utils";
 
-export type ToolId = "solve" | "tables" | "calc" | "sheet" | null;
+export type ToolId = "solve" | "tables" | "calc" | "sheet" | "mock" | "weak" | null;
 
 export function Dock({ open, onOpen }: { open: ToolId; onOpen: (id: ToolId) => void }) {
   const items: { id: Exclude<ToolId, null>; label: string; icon: typeof Sigma }[] = [

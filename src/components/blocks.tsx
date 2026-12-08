@@ -27,7 +27,7 @@ const CALLOUT: Record<
   recipe: {
     wrap: "bg-formula",
     bar: "border-lilac-deep",
-    head: "text-[#5a3f8e]",
+    head: "text-[#6b4a2a]",
     label: "Recipe",
   },
 };
@@ -67,7 +67,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
               key={i}
               className="rounded-[14px] bg-formula border-l-4 border-lilac-deep px-[1.1rem] py-[0.9rem]"
             >
-              <div className="font-sans font-extrabold uppercase tracking-[0.04em] text-[0.69rem] text-[#5a3f8e] mb-1.5">
+              <div className="font-sans font-extrabold uppercase tracking-[0.04em] text-[0.69rem] text-[#6b4a2a] mb-1.5">
                 {b.title}
               </div>
               <div className="font-mono text-[0.9em] font-medium space-y-1 whitespace-pre-wrap">
