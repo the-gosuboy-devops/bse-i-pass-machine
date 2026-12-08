@@ -250,12 +250,12 @@ export function PassMachine() {
             Business Statistics for Entrepreneurs I
           </p>
           <h1 className="text-[clamp(2rem,5vw,3.4rem)] font-bold mb-3">
-            Ten right out of twenty.
+            Learn it. Then pass it.
             <br />
-            <em className="italic text-coral-deep font-semibold">That's the whole job.</em>
+            <em className="italic text-coral-deep font-semibold">Start with the four machines.</em>
           </h1>
           <p className="text-[1.08rem] text-ink-soft max-w-[600px] mx-auto mb-6">
-            20 MCQs, 4–5 marks each, no partial credit. Every answer is a range, so rough arithmetic is enough. This page
+            Past papers have about 25 MCQs in one hour. Most answers are ranges (&ldquo;between x and y&rdquo;), so rough arithmetic is enough. Regression, confidence intervals and hypothesis tests show up every time. This page
             teaches the recipes in the order that banks marks fastest — then makes you solve them.
           </p>
           <a
@@ -294,10 +294,9 @@ export function PassMachine() {
               The pass arithmetic, in one box
             </div>
             <p className="m-0 font-medium">
-              20 MCQs × 4–5 marks · no partial credit · <b>10 right = 50% = pass</b>
+              About 25 MCQs · 1 hour · answers are ranges · <b>check your own paper's pass mark</b>
               <br />
-              Lessons 3–6 (expected value, binomial, Poisson, normal) are the minimum path. Two hours, worked honestly,
-              is enough.
+              Minimum path: lessons 20–23 (regression, confidence intervals, hypothesis tests) and 3–6 (expected value, binomial, Poisson, normal). Work them in that order.
             </p>
           </div>
           <h4 className="mb-2">Jump to any lesson</h4>
@@ -315,7 +314,7 @@ export function PassMachine() {
         <section className="grid gap-3 sm:grid-cols-2 mb-6">
           <button type="button" onClick={() => setTool("mock")} className="text-left rounded-[18px] border border-line bg-paper p-4 shadow-[var(--shadow-sm)] hover:bg-cream-deep">
             <div className="font-display text-[1.1rem] font-semibold">Take a timed mock paper</div>
-            <p className="m-0 text-[0.88rem] text-ink-soft">20 questions, 40 minutes, scored against the 10/20 pass line.</p>
+            <p className="m-0 text-[0.88rem] text-ink-soft">20 mixed questions, 40 minutes, scored out of 20. Use it to find weak topics.</p>
           </button>
           <button type="button" onClick={() => setTool("weak")} className="text-left rounded-[18px] border border-line bg-paper p-4 shadow-[var(--shadow-sm)] hover:bg-cream-deep">
             <div className="font-display text-[1.1rem] font-semibold">Where am I weak?</div>

@@ -14,6 +14,11 @@ import {
   sampleSd,
   sampleVariance,
   stdNormalCdf,
+  tCdf,
+  tInv,
+  chi2Cdf,
+  chi2Inv,
+  normInv,
 } from "@/lib/math";
 
 export type Field =
@@ -633,6 +638,239 @@ export const SOLVERS: Solver[] = [
           : `P(Z ≤ ${fmt(zCut, 3)}) = Φ(${fmt(zCut, 3)}) ≈ ${fmt(pCut, 4)}`,
       );
       return { steps, answer: `${want} ≈ ${fmt(pCut, 4)}   (z = ${fmt(zCut, 3)})` };
+    },
+  },
+
+  {
+    id: "regsums",
+    name: "Simple regression (from sums)",
+    blurb: "Given Σ(x−x̄)(y−ȳ), Σ(x−x̄)², Σ(y−ȳ)², the means and n. Gives b1, b0, R², SSE, MSE, prediction.",
+    fields: [
+      { kind: "num", key: "n", label: "n (observations)", def: "10" },
+      { kind: "num", key: "sxy", label: "Σ(x−x̄)(y−ȳ)", def: "2840" },
+      { kind: "num", key: "sxx", label: "Σ(x−x̄)²", def: "568" },
+      { kind: "num", key: "syy", label: "Σ(y−ȳ)²", def: "15730" },
+      { kind: "num", key: "xb", label: "x̄", def: "16" },
+      { kind: "num", key: "yb", label: "ȳ", def: "134" },
+      { kind: "num", key: "x0", label: "Predict y at x =", def: "20" },
+    ],
+    run: (v) => {
+      const n = num(v, "n"), sxy = num(v, "sxy"), sxx = num(v, "sxx"), syy = num(v, "syy");
+      const xb = num(v, "xb"), yb = num(v, "yb"), x0 = num(v, "x0");
+      if ([n, sxy, sxx, syy, xb, yb].some((q) => !Number.isFinite(q)) || n < 3 || sxx <= 0 || syy <= 0)
+        return { steps: [], answer: "", error: "Fill n (3 or more) and the three sums." };
+      const b1 = sxy / sxx;
+      const b0 = yb - b1 * xb;
+      const ssr = (sxy * sxy) / sxx;
+      const sse = syy - ssr;
+      const r2 = ssr / syy;
+      const mse = sse / (n - 2);
+      const se = Math.sqrt(mse);
+      const steps = [
+        `b1 = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)² = ${fmt(sxy)} / ${fmt(sxx)} = ${fmt(b1, 4)}`,
+        `b0 = ȳ − b1·x̄ = ${fmt(yb)} − ${fmt(b1, 4)}(${fmt(xb)}) = ${fmt(b0, 4)}`,
+        `SST = Σ(y−ȳ)² = ${fmt(syy)}`,
+        `SSR = b1 · Σ(x−x̄)(y−ȳ) = ${fmt(ssr, 3)}`,
+        `SSE = SST − SSR = ${fmt(sse, 3)}`,
+        `R² = SSR / SST = ${fmt(r2, 4)}   (r = ${fmt((sxy < 0 ? -1 : 1) * Math.sqrt(r2), 4)})`,
+        `MSE = SSE / (n−2) = ${fmt(sse, 3)} / ${fmt(n - 2)} = ${fmt(mse, 4)}`,
+        `Standard error s = √MSE = ${fmt(se, 4)}`,
+      ];
+      if (Number.isFinite(x0)) steps.push(`Prediction at x = ${fmt(x0)}:  ŷ = ${fmt(b0, 4)} + ${fmt(b1, 4)}(${fmt(x0)}) = ${fmt(b0 + b1 * x0, 3)}`);
+      return { steps, answer: `b1 = ${fmt(b1, 3)} · b0 = ${fmt(b0, 3)} · R² = ${fmt(r2, 3)} · s = ${fmt(se, 3)}${Number.isFinite(x0) ? ` · ŷ(${fmt(x0)}) = ${fmt(b0 + b1 * x0, 2)}` : ""}` };
+    },
+  },
+  {
+    id: "anova",
+    name: "Regression table (SST, SSR, SSE...)",
+    blurb: "Leave unknown boxes empty. It fills in what the others imply. Works for simple (k = 1) and multiple regression.",
+    fields: [
+      { kind: "num", key: "n", label: "n (observations)", def: "31" },
+      { kind: "num", key: "k", label: "k (number of x variables)", def: "4" },
+      { kind: "text", key: "r2", label: "R Square", def: "" },
+      { kind: "text", key: "sst", label: "SST", def: "760" },
+      { kind: "text", key: "ssr", label: "SSR", def: "" },
+      { kind: "text", key: "sse", label: "SSE", def: "" },
+      { kind: "text", key: "msr", label: "MSR", def: "125" },
+      { kind: "text", key: "mse", label: "MSE", def: "" },
+      { kind: "text", key: "s", label: "Standard error (s)", def: "" },
+    ],
+    run: (v) => {
+      const n = num(v, "n"), k = num(v, "k");
+      if (!(n > k + 1) || !(k >= 1)) return { steps: [], answer: "", error: "Need n > k + 1 and k ≥ 1." };
+      const dfe = n - k - 1;
+      const get = (key: string) => {
+        const t = String(v[key] ?? "").trim();
+        return t === "" ? NaN : Number(t.replace(/,/g, ""));
+      };
+      const q: Record<string, number> = { r2: get("r2"), sst: get("sst"), ssr: get("ssr"), sse: get("sse"), msr: get("msr"), mse: get("mse"), s: get("s") };
+      const steps: string[] = [`df for regression = k = ${fmt(k)};  df for error = n − k − 1 = ${fmt(dfe)}`];
+      const known = (x: string) => Number.isFinite(q[x]);
+      const set = (x: string, val: number, why: string) => {
+        if (!known(x) && Number.isFinite(val)) {
+          q[x] = val;
+          steps.push(`${x.toUpperCase()} = ${why} = ${fmt(val, 4)}`);
+          return true;
+        }
+        return false;
+      };
+      for (let i = 0; i < 12; i++) {
+        let ch = false;
+        ch = set("s", Math.sqrt(q.mse), "√MSE") || ch;
+        ch = set("mse", q.s * q.s, "s²") || ch;
+        ch = set("mse", q.sse / dfe, "SSE / (n−k−1)") || ch;
+        ch = set("sse", q.mse * dfe, "MSE × (n−k−1)") || ch;
+        ch = set("msr", q.ssr / k, "SSR / k") || ch;
+        ch = set("ssr", q.msr * k, "MSR × k") || ch;
+        ch = set("sst", q.ssr + q.sse, "SSR + SSE") || ch;
+        ch = set("ssr", q.sst - q.sse, "SST − SSE") || ch;
+        ch = set("sse", q.sst - q.ssr, "SST − SSR") || ch;
+        ch = set("r2", q.ssr / q.sst, "SSR / SST") || ch;
+        ch = set("ssr", q.r2 * q.sst, "R² × SST") || ch;
+        ch = set("sse", q.sst * (1 - q.r2), "SST × (1 − R²)") || ch;
+        ch = set("sst", q.sse / (1 - q.r2), "SSE / (1 − R²)") || ch;
+        ch = set("sst", q.ssr / q.r2, "SSR / R²") || ch;
+        if (!ch) break;
+      }
+      const show = (x: string) => (Number.isFinite(q[x]) ? fmt(q[x], 4) : "unknown");
+      const multR = Number.isFinite(q.r2) ? Math.sqrt(q.r2) : NaN;
+      if (Number.isFinite(multR)) steps.push(`Multiple R = √R² = ${fmt(multR, 4)}`);
+      return {
+        steps,
+        answer: `R² ${show("r2")} · SST ${show("sst")} · SSR ${show("ssr")} · SSE ${show("sse")} · MSR ${show("msr")} · MSE ${show("mse")} · s ${show("s")}${Number.isFinite(multR) ? ` · Multiple R ${fmt(multR, 3)}` : ""}`,
+      };
+    },
+  },
+  {
+    id: "cimean",
+    name: "Confidence interval: mean (t)",
+    blurb: "Standard error, t value, margin of error. Uses the t distribution with n−1 degrees of freedom.",
+    fields: [
+      { kind: "num", key: "n", label: "n", def: "16" },
+      { kind: "num", key: "xb", label: "Sample mean", def: "19" },
+      { kind: "num", key: "s", label: "Sample SD", def: "5" },
+      { kind: "num", key: "c", label: "Confidence %", def: "95" },
+    ],
+    run: (v) => {
+      const n = num(v, "n"), xb = num(v, "xb"), s = num(v, "s"), c = num(v, "c");
+      if (!(n >= 2) || !(s >= 0) || !(c > 0 && c < 100)) return { steps: [], answer: "", error: "Check n, s and the confidence %." };
+      const se = s / Math.sqrt(n);
+      const t = tInv(1 - (1 - c / 100) / 2, n - 1);
+      const me = t * se;
+      return {
+        steps: [
+          `Standard error = s / √n = ${fmt(s)} / √${fmt(n)} = ${fmt(se, 4)}`,
+          `df = n − 1 = ${fmt(n - 1)};  t* for ${fmt(c)}% = ${fmt(t, 4)}   (Excel: T.INV.2T(${fmt(1 - c / 100, 4)}, ${fmt(n - 1)}))`,
+          `Margin of error = t* × SE = ${fmt(t, 4)} × ${fmt(se, 4)} = ${fmt(me, 4)}`,
+          `Interval = ${fmt(xb)} ± ${fmt(me, 4)}  →  (${fmt(xb - me, 3)}, ${fmt(xb + me, 3)})`,
+        ],
+        answer: `SE ${fmt(se, 3)} · margin of error ${fmt(me, 3)} · CI (${fmt(xb - me, 2)}, ${fmt(xb + me, 2)})`,
+      };
+    },
+  },
+  {
+    id: "ciprop",
+    name: "Confidence interval: proportion & sample size",
+    blurb: "p̂ = x/n, standard error, margin of error (z), and the smallest n for a target margin.",
+    fields: [
+      { kind: "num", key: "x", label: "Successes x", def: "7" },
+      { kind: "num", key: "n", label: "Sample size n", def: "24" },
+      { kind: "num", key: "c", label: "Confidence %", def: "90" },
+      { kind: "num", key: "e", label: "Target margin of error (for sample size)", def: "0.05" },
+    ],
+    run: (v) => {
+      const x = num(v, "x"), n = num(v, "n"), c = num(v, "c"), e = num(v, "e");
+      if (!(n > 0) || !(x >= 0 && x <= n) || !(c > 0 && c < 100)) return { steps: [], answer: "", error: "Check x, n and the confidence %." };
+      const p = x / n;
+      const se = Math.sqrt((p * (1 - p)) / n);
+      const z = normInv(1 - (1 - c / 100) / 2);
+      const me = z * se;
+      const steps = [
+        `p̂ = x / n = ${fmt(x)} / ${fmt(n)} = ${fmt(p, 4)}`,
+        `Standard error = √(p̂(1−p̂)/n) = ${fmt(se, 4)}`,
+        `z* for ${fmt(c)}% = ${fmt(z, 4)}`,
+        `Margin of error = z* × SE = ${fmt(me, 4)}`,
+        `Interval = (${fmt(p - me, 3)}, ${fmt(p + me, 3)})`,
+      ];
+      let tail = "";
+      if (e > 0) {
+        const nHat = Math.ceil((z * z * p * (1 - p)) / (e * e));
+        const nCons = Math.ceil((z * z * 0.25) / (e * e));
+        steps.push(
+          `Sample size for margin ${fmt(e)}:  n ≥ z²·p̂(1−p̂) / E² = ${fmt(z * z, 4)} × ${fmt(p * (1 - p), 4)} / ${fmt(e * e, 5)} = ${fmt((z * z * p * (1 - p)) / (e * e), 2)}  → round UP to ${nHat}`,
+          `Worst case p = 0.5:  n ≥ ${fmt((z * z * 0.25) / (e * e), 2)}  → ${nCons}`,
+          "Then pick the smallest listed size that is at least this number.",
+        );
+        tail = ` · n needed ${nHat} (p̂) / ${nCons} (p = 0.5)`;
+      }
+      return { steps, answer: `p̂ ${fmt(p, 3)} · SE ${fmt(se, 4)} · margin ${fmt(me, 3)}${tail}` };
+    },
+  },
+  {
+    id: "cisd",
+    name: "Confidence interval: SD / variance (chi-square)",
+    blurb: "For σ² the pivot is (n−1)s²/σ² with a chi-square distribution on n−1 df.",
+    fields: [
+      { kind: "num", key: "n", label: "n", def: "25" },
+      { kind: "num", key: "s", label: "Sample SD", def: "7" },
+      { kind: "num", key: "c", label: "Confidence %", def: "95" },
+    ],
+    run: (v) => {
+      const n = num(v, "n"), s = num(v, "s"), c = num(v, "c");
+      if (!(n >= 2) || !(s > 0) || !(c > 0 && c < 100)) return { steps: [], answer: "", error: "Check n, s and the confidence %." };
+      const a = (1 - c / 100) / 2;
+      const df = n - 1;
+      const hi = chi2Inv(1 - a, df);
+      const lo = chi2Inv(a, df);
+      const vl = (df * s * s) / hi;
+      const vu = (df * s * s) / lo;
+      return {
+        steps: [
+          `df = n − 1 = ${fmt(df)};  (n−1)s² = ${fmt(df)} × ${fmt(s * s, 4)} = ${fmt(df * s * s, 3)}`,
+          `Chi-square points: upper ${fmt(1 - a, 4)} → ${fmt(hi, 3)} (Excel CHISQ.INV(${fmt(1 - a, 4)}, ${fmt(df)})),  lower ${fmt(a, 4)} → ${fmt(lo, 3)}`,
+          `Variance interval = (n−1)s² / upper  to  (n−1)s² / lower = (${fmt(vl, 3)}, ${fmt(vu, 3)})`,
+          `SD interval = square roots = (${fmt(Math.sqrt(vl), 3)}, ${fmt(Math.sqrt(vu), 3)})`,
+        ],
+        answer: `σ² in (${fmt(vl, 2)}, ${fmt(vu, 2)}) · σ in (${fmt(Math.sqrt(vl), 2)}, ${fmt(Math.sqrt(vu), 2)})`,
+      };
+    },
+  },
+  {
+    id: "htest",
+    name: "Hypothesis test: statistic (mean or variance)",
+    blurb: "Writes H0 and Ha, then the test statistic and p-value.",
+    fields: [
+      { kind: "sel", key: "kind", label: "Testing", options: [{ value: "mean", label: "Mean μ (t test)" }, { value: "var", label: "Variance σ² (chi-square)" }], def: "mean" },
+      { kind: "sel", key: "dir", label: "Claim to test (Ha)", options: [{ value: "gt", label: "greater than" }, { value: "lt", label: "less than" }, { value: "ne", label: "different from" }], def: "gt" },
+      { kind: "num", key: "n", label: "n", def: "40" },
+      { kind: "num", key: "stat", label: "Sample mean x̄ (or sample SD s for variance)", def: "18" },
+      { kind: "num", key: "s", label: "Sample SD s (mean test only)", def: "4" },
+      { kind: "num", key: "h", label: "Hypothesised value (μ0 or σ0²)", def: "16" },
+    ],
+    run: (v) => {
+      const kind = v.kind ?? "mean", dir = v.dir ?? "gt";
+      const n = num(v, "n"), st = num(v, "stat"), s = num(v, "s"), h = num(v, "h");
+      if (!(n >= 2) || !Number.isFinite(st) || !Number.isFinite(h)) return { steps: [], answer: "", error: "Fill n, the sample value and the hypothesised value." };
+      const sym = kind === "mean" ? "μ" : "σ²";
+      const H0 = dir === "gt" ? `${sym} ≤ ${fmt(h)}` : dir === "lt" ? `${sym} ≥ ${fmt(h)}` : `${sym} = ${fmt(h)}`;
+      const Ha = dir === "gt" ? `${sym} > ${fmt(h)}` : dir === "lt" ? `${sym} < ${fmt(h)}` : `${sym} ≠ ${fmt(h)}`;
+      const steps = [`The claim goes in Ha.  H0: ${H0}   Ha: ${Ha}`];
+      let stat: number;
+      let p: number;
+      if (kind === "mean") {
+        if (!(s > 0)) return { steps: [], answer: "", error: "Need a sample SD." };
+        stat = (st - h) / (s / Math.sqrt(n));
+        steps.push(`t = (x̄ − μ0) / (s/√n) = (${fmt(st)} − ${fmt(h)}) / (${fmt(s)}/√${fmt(n)}) = ${fmt(stat, 4)},  df = ${fmt(n - 1)}`);
+        const cdf = tCdf(stat, n - 1);
+        p = dir === "gt" ? 1 - cdf : dir === "lt" ? cdf : 2 * Math.min(cdf, 1 - cdf);
+      } else {
+        stat = ((n - 1) * st * st) / h;
+        steps.push(`χ² = (n−1)s² / σ0² = ${fmt(n - 1)} × ${fmt(st * st, 3)} / ${fmt(h)} = ${fmt(stat, 4)},  df = ${fmt(n - 1)}`);
+        const cdf = chi2Cdf(stat, n - 1);
+        p = dir === "gt" ? 1 - cdf : dir === "lt" ? cdf : 2 * Math.min(cdf, 1 - cdf);
+      }
+      steps.push(`p-value ≈ ${fmt(p, 4)}.  If p < α (say 0.05) reject H0, otherwise do not reject.`);
+      return { steps, answer: `H0: ${H0} · Ha: ${Ha} · statistic ${fmt(stat, 3)} · p ≈ ${fmt(p, 4)}` };
     },
   },
 ];

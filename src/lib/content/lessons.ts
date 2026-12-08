@@ -1,5 +1,6 @@
 import type { Lesson } from "./types";
 import { MORE_LESSONS } from "./lessons-rest";
+import { INFER_LESSONS } from "./lessons-infer";
 
 export const LESSONS: Lesson[] = [
   {
@@ -79,10 +80,10 @@ export const LESSONS: Lesson[] = [
     questions: [
       {
         id: "1a",
-        prompt: "The paper is 20 MCQs at 4–5 marks each with no partial credit. How many questions do you need right to pass at 50%?",
+        prompt: "A paper has 20 questions and the pass mark is 50%. How many do you need right?",
         options: ["5", "10", "15", "All 20"],
         answer: 1,
-        explain: "**10 out of 20.** Half the paper. This page is arranged so four machines cover those ten. Everything past that is cushion.",
+        explain: "**10 out of 20.** Half the paper. The real paper has about 25 questions, so check your own pass mark. Aim well above it.",
         src: "concept",
       },
       {
@@ -626,5 +627,5 @@ export const LESSONS: Lesson[] = [
   },
 ];
 
-export const ALL_LESSONS: Lesson[] = [...LESSONS, ...MORE_LESSONS];
+export const ALL_LESSONS: Lesson[] = [...LESSONS, ...MORE_LESSONS, ...INFER_LESSONS];
 

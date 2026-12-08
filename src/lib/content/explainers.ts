@@ -278,4 +278,28 @@ export const EXPLAINERS: Record<number, Explainer> = {
     },
     slip: "Bumping the wrong direction. 'At most 55' goes up to 55.5. 'At least 60' goes down to 59.5.",
   },
+  20: {
+    plain: "Regression finds the one straight line that sits closest to all the dots. The slope tells you how much y changes per 1 unit of x. R² tells you how much of y's wobble the line explains.",
+    picture: "Rolling a ruler across a scatter plot until it hugs the dots. The tilt of the ruler is b1. Where it hits the vertical axis is b0.",
+    example: { title: "Sums to a prediction", steps: ["Given Sxy = 2840, Sxx = 568, x̄ = 16, ȳ = 134.", "Slope: b1 = 2840 / 568 = **5**.", "Intercept: b0 = 134 − 5 × 16 = **54**.", "Line: ŷ = 54 + 5x. At x = 20, ŷ = **154**."] },
+    slip: "Using n − 1 instead of n − 2 for the error degrees of freedom, and mixing up MSE (variance) with s (its square root).",
+  },
+  21: {
+    plain: "Multiple regression is the same line idea with several x's. In the exam you get an Excel table with blanks. Each blank comes from a short relation: SST = SSR + SSE, MSR = SSR/k, MSE = SSE/(n−k−1), R² = SSR/SST.",
+    picture: "A jigsaw with five pieces. Any two known numbers usually unlock the rest, one at a time.",
+    example: { title: "Fill the table", steps: ["Given n = 31, k = 4, SST = 760, MSR = 125.", "SSR = 125 × 4 = **500**.", "SSE = 760 − 500 = **260**.", "MSE = 260 / 26 = **10**.", "R² = 500 / 760 = 0.658, Multiple R = **0.811**."] },
+    slip: "Forgetting that df for error is n − k − 1, and reporting R² when the question asks for Multiple R (the square root).",
+  },
+  22: {
+    plain: "A confidence interval says: my best guess is the sample value, and the truth is probably within a cushion either side. The cushion is a critical value times the standard error.",
+    picture: "Throwing a net instead of a spear. A wider net (higher confidence) catches the truth more often but tells you less.",
+    example: { title: "Interval for a mean", steps: ["n = 16, x̄ = 19, s = 5, 95%.", "SE = 5 / 4 = 1.25.", "t* with 15 df = 2.131.", "Margin = 2.131 × 1.25 = **2.66**.", "Interval = 19 ± 2.66 = **(16.34, 21.66)**."] },
+    slip: "Using z for a mean when only s is known, and rounding a sample size down instead of up.",
+  },
+  23: {
+    plain: "A hypothesis test is a trial. H0 is 'innocent until proven guilty'. You compute how far the sample is from H0 in standard-error units. If it is too far to be luck, you reject H0.",
+    picture: "A court case. You never prove H0 true. You either find enough evidence against it, or you do not.",
+    example: { title: "Mean test", steps: ["H0: μ ≤ 16, Ha: μ > 16. n = 40, x̄ = 18, s = 4.", "t = 2 / (4/√40) = **3.16**.", "Critical value 1.685 (5%, one-sided).", "3.16 > 1.685, so **reject H0**."] },
+    slip: "Writing 'accept H0', or putting the claim in H0 instead of Ha.",
+  },
 };
