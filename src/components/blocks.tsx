@@ -21,7 +21,7 @@ const CALLOUT: Record<
   example: {
     wrap: "bg-example",
     bar: "border-sky-deep",
-    head: "text-[#2a5e9e]",
+    head: "text-[#7a5a2e]",
     label: "Worked example",
   },
   recipe: {

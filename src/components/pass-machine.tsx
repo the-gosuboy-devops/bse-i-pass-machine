@@ -6,6 +6,8 @@ import { ALL_LESSONS } from "@/lib/content/lessons";
 import { TIER_META, type Lesson } from "@/lib/content/types";
 import { gradeFrom, useProgress } from "@/lib/progress";
 import { Blocks } from "./blocks";
+import { EXPLAINERS } from "@/lib/content/explainers";
+import { RichText } from "./rich-text";
 import { Practice } from "./practice";
 import { MockPanel } from "./mock";
 import { WeakPanel } from "./weak";
@@ -102,6 +104,37 @@ function Topbar() {
   );
 }
 
+function Explain({ id }: { id: number }) {
+  const e = EXPLAINERS[id];
+  if (!e) return null;
+  return (
+    <div className="mb-5 rounded-2xl border border-line bg-cream p-4 sm:p-5">
+      <p className="text-[0.72rem] font-extrabold uppercase tracking-[0.06em] text-[#8a6f1a] mb-1">In plain words</p>
+      <p className="mb-2 font-medium">
+        <RichText text={e.plain} />
+      </p>
+      <p className="text-[0.92rem] text-ink-soft mb-3">
+        <b className="text-ink">Picture it:</b> <RichText text={e.picture} />
+      </p>
+      <div className="rounded-[14px] bg-example border-l-4 border-sky-deep px-4 py-3">
+        <p className="text-[0.72rem] font-extrabold uppercase tracking-[0.06em] text-[#7a5a2e] mb-1.5">
+          Worked example, step by step: {e.example.title}
+        </p>
+        <ol className="list-decimal pl-5 space-y-1.5 text-[0.95rem]">
+          {e.example.steps.map((st, i) => (
+            <li key={i}>
+              <RichText text={st} />
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p className="mt-3 rounded-[10px] bg-trap px-3 py-2 text-[0.9rem]">
+        <b>Common slip:</b> <RichText text={e.slip} />
+      </p>
+    </div>
+  );
+}
+
 function LessonCard({ lesson, index }: { lesson: Lesson; index: number }) {
   const answers = useProgress((s) => s.answers);
   const done = lesson.questions.every((q) => answers[q.id]);
@@ -150,6 +183,7 @@ function LessonCard({ lesson, index }: { lesson: Lesson; index: number }) {
         )}
       </div>
       <div className="mt-4">
+        <Explain id={lesson.id} />
         <Blocks blocks={lesson.body} />
         {lesson.questions.map((q, qi) => (
           <Practice key={q.id} q={q} index={qi} total={lesson.questions.length} />
