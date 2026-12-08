@@ -3,9 +3,11 @@ export type Explainer = {
   picture: string; // an analogy to hold on to
   example: { title: string; steps: string[] };
   slip: string; // the usual mistake
+  check?: { q: string; a: string }; // quick self-check
+  exam?: string; // what to do in the exam
 };
 
-export const EXPLAINERS: Record<number, Explainer> = {
+const BASE: Record<number, Explainer> = {
   2: {
     plain:
       "Every exam question is a short story hiding one of a few shapes. Your only job in the first 20 seconds is to name the shape. Once it has a name, the method is fixed.",
@@ -303,3 +305,15 @@ export const EXPLAINERS: Record<number, Explainer> = {
     slip: "Writing 'accept H0', or putting the claim in H0 instead of Ha.",
   },
 };
+
+import { EXTRA, FULL } from "./explainers-extra";
+
+export const EXPLAINERS: Record<number, Explainer> = (() => {
+  const out: Record<number, Explainer> = { ...BASE };
+  for (const [id, f] of Object.entries(FULL)) out[Number(id)] = f;
+  for (const [id, x] of Object.entries(EXTRA)) {
+    const k = Number(id);
+    if (out[k]) out[k] = { ...out[k], ...x };
+  }
+  return out;
+})();

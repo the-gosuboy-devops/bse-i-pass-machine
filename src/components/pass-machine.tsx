@@ -132,6 +132,19 @@ function Explain({ id }: { id: number }) {
       <p className="mt-3 rounded-[10px] bg-trap px-3 py-2 text-[0.9rem]">
         <b>Common slip:</b> <RichText text={e.slip} />
       </p>
+      {e.check && (
+        <details className="mt-3 rounded-[10px] bg-cream-deep px-3 py-2 text-[0.92rem]">
+          <summary className="cursor-pointer font-semibold">Quick self-check: {e.check.q}</summary>
+          <p className="mt-2 mb-0">
+            <RichText text={e.check.a} />
+          </p>
+        </details>
+      )}
+      {e.exam && (
+        <p className="mt-3 rounded-[10px] bg-formula px-3 py-2 text-[0.9rem]">
+          <b>In the exam:</b> <RichText text={e.exam} />
+        </p>
+      )}
     </div>
   );
 }
