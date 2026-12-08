@@ -651,15 +651,15 @@ export const MORE_LESSONS: Lesson[] = [
       },
       {
         id: "13e",
-        prompt: "A value with z = 3.0, by the z-outlier rule, is",
+        prompt: "A value has z = −3.4. By the z-score outlier rule (|z| > 3) it is",
         options: [
-          "Not an outlier — you need |z| > 3",
-          "On the boundary, treated as an outlier (|z| ≥ 3)",
+          "An outlier, because |−3.4| is bigger than 3",
+          "Not an outlier, because it is negative",
           "An outlier only if the box-plot fence agrees",
-          "Impossible, z cannot equal 3",
+          "Impossible, z cannot be below −3",
         ],
-        answer: 1,
-        explain: "The notes flag |z| greater than 3. On a 4-option MCQ, **z = 3 sits on the fence** and they want it called an outlier. Don't overthink the equality.",
+        answer: 0,
+        explain: "The rule looks at the **size** of z, ignoring the sign. |−3.4| = 3.4 > 3, so it is an outlier. A z of exactly 3.0 is the edge case. Work from the rule as written on your paper.",
         src: "exam",
       },
       {
