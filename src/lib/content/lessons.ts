@@ -2,6 +2,7 @@ import type { Lesson } from "./types";
 import { MORE_LESSONS } from "./lessons-rest";
 import { INFER_LESSONS } from "./lessons-infer";
 import { SYLLABUS_LESSONS } from "./lessons-syllabus";
+import { PYQ } from "./lessons-pyq";
 
 export const LESSONS: Lesson[] = [
   {
@@ -640,7 +641,7 @@ const EXCEL: Record<number, string> = {
 
 export const ALL_LESSONS: Lesson[] = RAW.map((l) => {
   const extra = EXCEL[l.id];
-  let out = l;
+  let out: Lesson = PYQ[l.id] ? { ...l, questions: [...l.questions, ...PYQ[l.id]] } : l;
   if (extra) out = { ...out, body: [...out.body, { type: "callout", kind: "tip", title: "Excel command", text: extra }] };
   if (l.id === 5)
     out = {
